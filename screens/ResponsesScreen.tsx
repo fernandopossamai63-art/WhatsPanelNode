@@ -1,6 +1,7 @@
 import React from "react";
 import { FlatList, View, StyleSheet, Pressable } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import { ResponseTemplateCard } from "@/components/ResponseTemplateCard";
 import { EmptyState } from "@/components/EmptyState";
@@ -9,9 +10,12 @@ import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import type { ResponsesStackParamList } from "@/navigation/types";
+
+type NavigationProp = NativeStackNavigationProp<ResponsesStackParamList>;
 
 export default function ResponsesScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
   const { theme } = useTheme();
   const { templates, updateTemplate, deleteTemplate } = useBotData();
   const headerHeight = useHeaderHeight();
@@ -24,7 +28,7 @@ export default function ResponsesScreen() {
           backgroundColor: theme.primary,
           top: headerHeight + Spacing.sm,
         }]}
-        onPress={() => navigation.navigate("EditResponse" as never, { mode: "add" } as never)}
+        onPress={() => navigation.navigate("EditResponse", { mode: "add" })}
       >
         <Feather name="plus" size={20} color="#FFFFFF" />
       </Pressable>
@@ -39,7 +43,7 @@ export default function ResponsesScreen() {
             type={item.type}
             enabled={item.enabled}
             onToggle={(value) => updateTemplate(item.id, { enabled: value })}
-            onEdit={() => navigation.navigate("EditResponse" as never, { mode: "edit", templateId: item.id } as never)}
+            onEdit={() => navigation.navigate("EditResponse", { mode: "edit", templateId: item.id })}
             onDelete={() => deleteTemplate(item.id)}
           />
         )}

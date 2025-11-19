@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FlatList, TextInput, View, StyleSheet, Pressable } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Feather } from "@expo/vector-icons";
 import { ConversationCard } from "@/components/ConversationCard";
 import { EmptyState } from "@/components/EmptyState";
@@ -10,9 +11,12 @@ import { Spacing, BorderRadius } from "@/constants/theme";
 import { useTheme } from "@/hooks/useTheme";
 import { useHeaderHeight } from "@react-navigation/elements";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
+import type { ConversationsStackParamList } from "@/navigation/types";
+
+type NavigationProp = NativeStackNavigationProp<ConversationsStackParamList>;
 
 export default function ConversationsScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
   const { theme } = useTheme();
   const { conversations } = useBotData();
   const [searchQuery, setSearchQuery] = useState("");
@@ -56,7 +60,7 @@ export default function ConversationsScreen() {
             lastMessage={item.lastMessage}
             timestamp={item.timestamp}
             unreadCount={item.unreadCount}
-            onPress={() => navigation.navigate("Chat" as never, { conversationId: item.id, name: item.name } as never)}
+            onPress={() => navigation.navigate("Chat", { conversationId: item.id, name: item.name })}
           />
         )}
         contentContainerStyle={[
