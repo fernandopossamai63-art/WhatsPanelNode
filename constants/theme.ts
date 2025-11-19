@@ -1,30 +1,53 @@
 import { Platform } from "react-native";
 
-const tintColorLight = "#007AFF";
-const tintColorDark = "#0A84FF";
+const whatsappGreen = "#25D366";
+const whatsappTeal = "#128C7E";
+const whatsappDarkTeal = "#075E54";
 
 export const Colors = {
   light: {
-    text: "#11181C",
+    text: "#000000",
+    textSecondary: "#667781",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#687076",
-    tabIconSelected: tintColorLight,
-    link: "#007AFF",
-    backgroundRoot: "#FFFFFF", // Elevation 0
-    backgroundDefault: "#F2F2F2", // Elevation 1
-    backgroundSecondary: "#E6E6E6", // Elevation 2
-    backgroundTertiary: "#D9D9D9", // Elevation 3
+    tabIconDefault: "#667781",
+    tabIconSelected: whatsappGreen,
+    link: whatsappTeal,
+    primary: whatsappGreen,
+    secondary: whatsappDarkTeal,
+    accent: whatsappTeal,
+    backgroundRoot: "#ECE5DD",
+    backgroundDefault: "#FFFFFF",
+    backgroundSecondary: "#F0F0F0",
+    backgroundTertiary: "#E9EDEF",
+    messageSent: "#DCF8C6",
+    messageReceived: "#FFFFFF",
+    success: "#25D366",
+    error: "#DC3545",
+    warning: "#FFC107",
+    info: "#128C7E",
+    divider: "#E9EDEF",
   },
   dark: {
-    text: "#ECEDEE",
+    text: "#E9EDEF",
+    textSecondary: "#8696A0",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#9BA1A6",
-    tabIconSelected: tintColorDark,
-    link: "#0A84FF",
-    backgroundRoot: "#1F2123", // Elevation 0
-    backgroundDefault: "#2A2C2E", // Elevation 1
-    backgroundSecondary: "#353739", // Elevation 2
-    backgroundTertiary: "#404244", // Elevation 3
+    tabIconDefault: "#8696A0",
+    tabIconSelected: whatsappGreen,
+    link: whatsappGreen,
+    primary: whatsappGreen,
+    secondary: "#0B141A",
+    accent: whatsappTeal,
+    backgroundRoot: "#0B141A",
+    backgroundDefault: "#1F2C34",
+    backgroundSecondary: "#2A3942",
+    backgroundTertiary: "#111B21",
+    messageSent: "#005C4B",
+    messageReceived: "#1F2C34",
+    success: "#25D366",
+    error: "#DC3545",
+    warning: "#FFC107",
+    info: "#128C7E",
+    divider: "#2A3942",
   },
 };
 
